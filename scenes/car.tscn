@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://blddjis4yeryw"]
+
+[ext_resource type="Texture2D" uid="uid://cxsiy12xoosko" path="res://graphics/cars/yellow.png" id="1_c35m8"]
+[ext_resource type="Script" uid="uid://4h0y7iusahjy" path="res://scenes/car.gd" id="1_qt2eu"]
+[ext_resource type="AudioStream" uid="uid://cn6rthadbthn8" path="res://audio/car.mp3" id="3_50v30"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cchai"]
+size = Vector2(18, 7.5)
+
+[node name="car" type="Area2D" unique_id=6547386]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_qt2eu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1012128121]
+texture = ExtResource("1_c35m8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1856252577]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_cchai")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=608274940]
+rect = Rect2(-12, -11, 24, 22)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=39275135]
+stream = ExtResource("3_50v30")
+volume_db = -15.0
+autoplay = true
+max_distance = 100.0
+parameters/looping = true

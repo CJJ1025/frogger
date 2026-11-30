@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/touch_pad.gd" id="1_pad"]
+[ext_resource type="Script" path="res://scenes/ui/fullscreen_button.gd" id="2_fs"]
+[ext_resource type="Script" path="res://scenes/ui/joystick.gd" id="3_stick"]
+[ext_resource type="Texture2D" path="res://graphics/ui/icon_expand.png" id="4_expand"]
+[ext_resource type="PackedScene" path="res://scenes/ui/orientation_hint.tscn" id="5_hint"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fs_normal"]
+bg_color = Color(0.043137256, 0.03137255, 0.0627451, 0.42745098)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.21960784, 0.79607844, 0.67058825, 0.5568628)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+anti_aliasing = false
+
+[node name="TouchPad" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1_pad")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Joystick" type="Control" parent="Root"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 430.0
+offset_right = 300.0
+offset_bottom = 706.0
+mouse_filter = 0
+script = ExtResource("3_stick")
+
+[node name="FullscreenButton" type="Button" parent="Root"]
+layout_mode = 0
+offset_left = 1100.0
+offset_top = 120.0
+offset_right = 1180.0
+offset_bottom = 200.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_fs_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fs_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fs_normal")
+script = ExtResource("2_fs")
+
+[node name="Icon" type="TextureRect" parent="Root/FullscreenButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_expand")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Hint" parent="Root" instance=ExtResource("5_hint")]

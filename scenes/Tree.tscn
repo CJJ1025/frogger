@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b6o57gqdjv2cd"]
+
+[ext_resource type="Texture2D" uid="uid://btf62jra8khl6" path="res://graphics/objects/tree1.png" id="1_jc6ku"]
+
+[sub_resource type="GDScript" id="GDScript_2cic4"]
+script/source = "extends StaticBody2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _physics_process(_delta: float) -> void:
+	pass
+	
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cchai"]
+size = Vector2(10, 17)
+
+[node name="Tree" type="StaticBody2D" unique_id=1627183182]
+collision_mask = 0
+script = SubResource("GDScript_2cic4")
+
+[node name="Tree1" type="Sprite2D" parent="." unique_id=1224896875]
+texture = ExtResource("1_jc6ku")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=162771478]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_cchai")

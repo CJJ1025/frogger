@@ -1,0 +1,516 @@
+[gd_scene format=3 uid="uid://b0t2gfbuo4l6q"]
+
+[ext_resource type="Script" uid="uid://bcmnfou8igt8b" path="res://scenes/titel.gd" id="1_5s6ae"]
+[ext_resource type="FontFile" uid="uid://bia58bugxkvow" path="res://fonts/Crackman.otf" id="1_odh6e"]
+[ext_resource type="Texture2D" uid="uid://dlqn0ntj3336n" path="res://graphics/player/player_simple.png" id="2_5s6ae"]
+[ext_resource type="Texture2D" uid="uid://ctp6qn71iicah" path="res://graphics/ui/icon_expand.png" id="4_expand"]
+[ext_resource type="FontFile" uid="uid://d28fe3yb3kq3d" path="res://fonts/frogger_ui_cjk.otf" id="4_r63ux"]
+[ext_resource type="Script" uid="uid://b7inxn3fjt3uu" path="res://scenes/ui/fullscreen_button.gd" id="5_fs"]
+[ext_resource type="Texture2D" uid="uid://crersmrb7rhlv" path="res://graphics/Developer/deepseek.svg" id="5_r63ux"]
+[ext_resource type="Texture2D" uid="uid://bogxv0jr02t18" path="res://graphics/Developer/niaozhishi.png" id="6_5i3dw"]
+[ext_resource type="PackedScene" path="res://scenes/ui/orientation_hint.tscn" id="6_hint"]
+[ext_resource type="Texture2D" uid="uid://bt4f3rfg1sufw" path="res://graphics/Developer/doubao.svg" id="7_5eiee"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 30.0
+content_margin_top = 20.0
+content_margin_right = 30.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0862745, 0.1490196, 0.1686275, 0.94)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1647059, 0.6196078, 0.5215687, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 28.0
+content_margin_top = 14.0
+content_margin_right = 28.0
+content_margin_bottom = 14.0
+bg_color = Color(0.2196078, 0.7960784, 0.6705882, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 7
+border_color = Color(0.1333333, 0.5137255, 0.4352941, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 28.0
+content_margin_top = 16.0
+content_margin_right = 28.0
+content_margin_bottom = 12.0
+bg_color = Color(0.1333333, 0.5137255, 0.4352941, 1)
+border_width_left = 4
+border_width_top = 7
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1058824, 0.3568628, 0.3019608, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 28.0
+content_margin_top = 14.0
+content_margin_right = 28.0
+content_margin_bottom = 14.0
+bg_color = Color(0.2705882, 0.8666667, 0.7333333, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 7
+border_color = Color(0.1647059, 0.6196078, 0.5215687, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
+content_margin_left = 28.0
+content_margin_top = 14.0
+content_margin_right = 28.0
+content_margin_bottom = 14.0
+bg_color = Color(0.3607843, 0.3843137, 0.4705882, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 7
+border_color = Color(0.2352941, 0.2509804, 0.3098039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8509804, 1, 0.9607843, 0.7490196)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_credits"]
+bg_color = Color(0.0431373, 0.0352941, 0.0588235, 1)
+border_width_top = 3
+border_color = Color(0.1647059, 0.6196078, 0.5215687, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fs_normal"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.0431373, 0.0313726, 0.0627451, 0.5882353)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2196078, 0.7960784, 0.6705882, 0.5882353)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fs_hover"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.0941176, 0.1568627, 0.1764706, 0.7058824)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2705882, 0.8666667, 0.7333333, 0.7843137)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+anti_aliasing = false
+
+[node name="Titel" type="Control" unique_id=806200277]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5s6ae")
+
+[node name="Background" type="ColorRect" parent="." unique_id=208249415]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0509804, 0.1215686, 0.1333333, 1)
+
+[node name="Page" type="VBoxContainer" parent="." unique_id=1972350965]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="GrassBand" type="ColorRect" parent="Page" unique_id=2094344945]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.2196078, 0.7960784, 0.6705882, 1)
+
+[node name="GrassEdge" type="ColorRect" parent="Page" unique_id=2096917499]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.1647059, 0.6196078, 0.5215687, 1)
+
+[node name="ContentArea" type="CenterContainer" parent="Page" unique_id=1734313596]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Page/ContentArea" unique_id=1422563989]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Page/ContentArea/Content" unique_id=1613413742]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.9843137, 0.9686275, 1)
+theme_override_colors/font_shadow_color = Color(0.1647059, 0.6196078, 0.5215687, 1)
+theme_override_constants/shadow_offset_x = 7
+theme_override_constants/shadow_offset_y = 7
+theme_override_fonts/font = ExtResource("1_odh6e")
+theme_override_font_sizes/font_size = 152
+text = "FROGGER"
+horizontal_alignment = 1
+
+[node name="FrogWrap" type="Control" parent="Page/ContentArea/Content" unique_id=467028789]
+custom_minimum_size = Vector2(84, 98)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Frog" type="TextureRect" parent="Page/ContentArea/Content/FrogWrap" unique_id=216334301]
+texture_filter = 1
+layout_mode = 0
+offset_right = 12.0
+offset_bottom = 14.0
+scale = Vector2(7, 7)
+mouse_filter = 2
+texture = ExtResource("2_5s6ae")
+stretch_mode = 2
+
+[node name="RecordPanel" type="PanelContainer" parent="Page/ContentArea/Content" unique_id=695277589]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="PanelBox" type="VBoxContainer" parent="Page/ContentArea/Content/RecordPanel" unique_id=1079071400]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BestLabel" type="Label" parent="Page/ContentArea/Content/RecordPanel/PanelBox" unique_id=853848796]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2196078, 0.7960784, 0.6705882, 1)
+theme_override_fonts/font = ExtResource("4_r63ux")
+theme_override_font_sizes/font_size = 30
+text = "暂无记录"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="Page/ContentArea/Content/RecordPanel/PanelBox" unique_id=2077854018]
+custom_minimum_size = Vector2(360, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.0431373, 0.1019608, 0.1176471, 1)
+theme_override_colors/font_focus_color = Color(0.0431373, 0.1019608, 0.1176471, 1)
+theme_override_colors/font_pressed_color = Color(0.9176471, 0.9686275, 0.9490196, 1)
+theme_override_colors/font_hover_color = Color(0.0431373, 0.1019608, 0.1176471, 1)
+theme_override_colors/font_disabled_color = Color(0.6666667, 0.6588235, 0.7411765, 1)
+theme_override_fonts/font = ExtResource("4_r63ux")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
+text = "开始游戏"
+
+[node name="Hints" type="HBoxContainer" parent="Page/ContentArea/Content" unique_id=1118653932]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 44
+alignment = 1
+
+[node name="MoveHint" type="Label" parent="Page/ContentArea/Content/Hints" unique_id=1134463740]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6666667, 0.6588235, 0.7411765, 1)
+theme_override_fonts/font = ExtResource("4_r63ux")
+theme_override_font_sizes/font_size = 24
+text = "WASD / 方向键移动"
+horizontal_alignment = 1
+
+[node name="StartHint" type="Label" parent="Page/ContentArea/Content/Hints" unique_id=1847619811]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6666667, 0.6588235, 0.7411765, 1)
+theme_override_fonts/font = ExtResource("4_r63ux")
+theme_override_font_sizes/font_size = 24
+text = "空格 开始"
+horizontal_alignment = 1
+
+[node name="PauseHint" type="Label" parent="Page/ContentArea/Content/Hints" unique_id=1129601261]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6666667, 0.6588235, 0.7411765, 1)
+theme_override_fonts/font = ExtResource("4_r63ux")
+theme_override_font_sizes/font_size = 24
+text = "Esc 暂停"
+horizontal_alignment = 1
+
+[node name="Sidewalk" type="ColorRect" parent="Page" unique_id=131940927]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.6666667, 0.6588235, 0.7411765, 1)
+
+[node name="RoadBand" type="ColorRect" parent="Page" unique_id=2022584541]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.3607843, 0.3843137, 0.4705882, 1)
+
+[node name="LaneDashes" type="HBoxContainer" parent="Page/RoadBand" unique_id=1728053385]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 44
+alignment = 1
+
+[node name="Dash1" type="ColorRect" parent="Page/RoadBand/LaneDashes" unique_id=1649691499]
+custom_minimum_size = Vector2(64, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.627451, 0.6117647, 0.7921569, 1)
+
+[node name="Dash2" type="ColorRect" parent="Page/RoadBand/LaneDashes" unique_id=1133145085]
+custom_minimum_size = Vector2(64, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.627451, 0.6117647, 0.7921569, 1)
+
+[node name="Dash3" type="ColorRect" parent="Page/RoadBand/LaneDashes" unique_id=2092336096]
+custom_minimum_size = Vector2(64, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.627451, 0.6117647, 0.7921569, 1)
+
+[node name="Dash4" type="ColorRect" parent="Page/RoadBand/LaneDashes" unique_id=2125518656]
+custom_minimum_size = Vector2(64, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.627451, 0.6117647, 0.7921569, 1)
+
+[node name="Dash5" type="ColorRect" parent="Page/RoadBand/LaneDashes" unique_id=935498375]
+custom_minimum_size = Vector2(64, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.627451, 0.6117647, 0.7921569, 1)
+
+[node name="Dash6" type="ColorRect" parent="Page/RoadBand/LaneDashes" unique_id=1251183382]
+custom_minimum_size = Vector2(64, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.627451, 0.6117647, 0.7921569, 1)
+
+[node name="Dash7" type="ColorRect" parent="Page/RoadBand/LaneDashes" unique_id=875253386]
+custom_minimum_size = Vector2(64, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.627451, 0.6117647, 0.7921569, 1)
+
+[node name="CreditsBand" type="PanelContainer" parent="Page" unique_id=1183742905]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_credits")
+
+[node name="CreditsMargin" type="MarginContainer" parent="Page/CreditsBand" unique_id=1450293817]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 12
+
+[node name="CreditsRow" type="HBoxContainer" parent="Page/CreditsBand/CreditsMargin" unique_id=1902384719]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="DeepseekCredit" type="HBoxContainer" parent="Page/CreditsBand/CreditsMargin/CreditsRow" unique_id=1059382711]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Page/CreditsBand/CreditsMargin/CreditsRow/DeepseekCredit" unique_id=1748392015]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("5_r63ux")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Page/CreditsBand/CreditsMargin/CreditsRow/DeepseekCredit" unique_id=1203948571]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.9843137, 0.9686275, 1)
+theme_override_fonts/font = ExtResource("4_r63ux")
+theme_override_font_sizes/font_size = 27
+text = "deepseek"
+vertical_alignment = 1
+
+[node name="Role" type="Label" parent="Page/CreditsBand/CreditsMargin/CreditsRow/DeepseekCredit" unique_id=1837462950]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6666667, 0.6588235, 0.7411765, 0.8)
+theme_override_fonts/font = ExtResource("4_r63ux")
+theme_override_font_sizes/font_size = 22
+text = "主要开发者"
+vertical_alignment = 1
+
+[node name="Divider1" type="ColorRect" parent="Page/CreditsBand/CreditsMargin/CreditsRow" unique_id=1473829501]
+custom_minimum_size = Vector2(2, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.1647059, 0.6196078, 0.5215687, 0.3450981)
+
+[node name="NiaozhishiCredit" type="HBoxContainer" parent="Page/CreditsBand/CreditsMargin/CreditsRow" unique_id=1602938475]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Page/CreditsBand/CreditsMargin/CreditsRow/NiaozhishiCredit" unique_id=1293847561]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_5i3dw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Page/CreditsBand/CreditsMargin/CreditsRow/NiaozhishiCredit" unique_id=1702938456]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.9843137, 0.9686275, 1)
+theme_override_fonts/font = ExtResource("4_r63ux")
+theme_override_font_sizes/font_size = 27
+text = "鸟之矢团队"
+vertical_alignment = 1
+
+[node name="Role" type="Label" parent="Page/CreditsBand/CreditsMargin/CreditsRow/NiaozhishiCredit" unique_id=1394857261]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6666667, 0.6588235, 0.7411765, 0.8)
+theme_override_fonts/font = ExtResource("4_r63ux")
+theme_override_font_sizes/font_size = 22
+text = "开发 策划"
+vertical_alignment = 1
+
+[node name="Divider2" type="ColorRect" parent="Page/CreditsBand/CreditsMargin/CreditsRow" unique_id=1827364905]
+custom_minimum_size = Vector2(2, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.1647059, 0.6196078, 0.5215687, 0.3450981)
+
+[node name="DoubaoCredit" type="HBoxContainer" parent="Page/CreditsBand/CreditsMargin/CreditsRow" unique_id=1567382910]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Page/CreditsBand/CreditsMargin/CreditsRow/DoubaoCredit" unique_id=1709283746]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("7_5eiee")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Page/CreditsBand/CreditsMargin/CreditsRow/DoubaoCredit" unique_id=1438294756]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.9843137, 0.9686275, 1)
+theme_override_fonts/font = ExtResource("4_r63ux")
+theme_override_font_sizes/font_size = 27
+text = "豆包大模型"
+vertical_alignment = 1
+
+[node name="Role" type="Label" parent="Page/CreditsBand/CreditsMargin/CreditsRow/DoubaoCredit" unique_id=1972837465]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6666667, 0.6588235, 0.7411765, 0.8)
+theme_override_fonts/font = ExtResource("4_r63ux")
+theme_override_font_sizes/font_size = 22
+text = "顾问 策划"
+vertical_alignment = 1
+
+[node name="FullscreenButton" type="Button" parent="." unique_id=337729340]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -112.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 112.0
+grow_horizontal = 0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_fs_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fs_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fs_hover")
+script = ExtResource("5_fs")
+
+[node name="Icon" type="TextureRect" parent="FullscreenButton" unique_id=317921783]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_expand")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OrientationHint" parent="." unique_id=1597252122 instance=ExtResource("6_hint")]
+layout_mode = 1

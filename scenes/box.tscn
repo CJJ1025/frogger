@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b33hpoyrg8n2a"]
+
+[ext_resource type="Texture2D" uid="uid://bktv3evb83on0" path="res://graphics/objects/box1.png" id="1_3inec"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_on5l8"]
+size = Vector2(12, 6)
+
+[node name="Box" type="StaticBody2D" unique_id=393588931]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=422909813]
+shape = SubResource("RectangleShape2D_on5l8")
+
+[node name="Box1" type="Sprite2D" parent="." unique_id=1510375103]
+texture = ExtResource("1_3inec")
